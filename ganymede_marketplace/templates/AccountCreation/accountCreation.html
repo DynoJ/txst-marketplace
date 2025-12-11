@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/accountCreation.css') }}">
+    <title>Create Account</title>
+</head>
+<body>
+    <div class="overlay">
+        <div class="form-container">
+            <h2>Create an Account</h2>
+            
+            {% with messages = get_flashed_messages(with_categories=True) %}
+              {% if messages %}
+                {% for category, message in messages %}
+                  <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+              {% endif %}
+            {% endwith %}
+            
+            {% if success %}
+                <p>Account creation worked!</p>
+            {% endif %}
+            
+            <form method="POST" action="{{ url_for('users.register') }}">
+                {{ form.hidden_tag() }}
+                
+                {{ form.username.label }}
+                {{ form.username(size=32, placeholder="Enter username") }}<br>
+                {% for error in form.username.errors %}
+                    <div class="flash">{{ error }}</div>
+                {% endfor %}
+                <br>
+
+                {{ form.email.label }}
+                {{ form.email(size=32, placeholder="Enter email") }}<br>
+                {% for error in form.email.errors %}
+                    <div class="flash">{{ error }}</div>
+                {% endfor %}
+                <br>
+
+                {{ form.password.label }}
+                {{ form.password(size=32, placeholder="Enter password") }}<br>
+                {% for error in form.password.errors %}
+                    <div class="flash">{{ error }}</div>
+                {% endfor %}
+                <br>
+
+                {{ form.confirm_password.label }}
+                {{ form.confirm_password(size=32, placeholder="Retype password") }}<br>
+                {% for error in form.confirm_password.errors %}
+                    <div class="flash">{{ error }}</div>
+                {% endfor %}
+                <br>
+
+                <div class="button-container">
+                    {{ form.submit(class_="btn") }}
+                </div>
+            </form>
+            <div class="login">
+                <p>Already have an account? <a href="{{ url_for('users.login') }}">Login</a></p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

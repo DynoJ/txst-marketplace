@@ -1,0 +1,219 @@
+{% extends "Layout/layout.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Edit Post</h2>
+
+    {% if success %}
+    <div class="success-message">Post updated successfully!</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('posts.edit_post', post_id=post.id) }}" enctype="multipart/form-data" id="editForm">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            <label class="form-label" for="title">{{ form.title.label }}</label>
+            {{ form.title(value=post.title, size=16, placeholder="Enter post title") }}
+            {% for error in form.title.errors %}
+            <div class="flash-message">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="description">{{ form.description.label }}</label>
+            {{ form.description(value=post.description, rows=4, placeholder="Enter post description") }}
+            {% for error in form.description.errors %}
+            <div class="flash-message">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="price">{{ form.price.label }}</label>
+            {{ form.price(value=post.price, size=16, placeholder="Enter price") }}
+            {% for error in form.price.errors %}
+            <div class="flash-message">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <!-- Category -->
+        <div class="form-group">
+            <label class="form-label" for="category" style="font-size: 1em;">Category</label>
+            <select name="category" id="category" onchange="updateSubcategories()">
+                <option value="" disabled>Select a category</option>
+                <option value="Appliances" {% if post.category == "Appliances" %}selected{% endif %}>Appliances</option>
+                <option value="Electronics" {% if post.category == "Electronics" %}selected{% endif %}>Electronics</option>
+                <option value="Entertainment" {% if post.category == "Entertainment" %}selected{% endif %}>Entertainment</option>
+                <option value="Furniture" {% if post.category == "Furniture" %}selected{% endif %}>Furniture</option>
+                <option value="Hobbies" {% if post.category == "Hobbies" %}selected{% endif %}>Hobbies</option>
+                <option value="Housing" {% if post.category == "Housing" %}selected{% endif %}>Housing</option>
+                <option value="School Items" {% if post.category == "School Items" %}selected{% endif %}>School Items</option>
+                <option value="Services" {% if post.category == "Services" %}selected{% endif %}>Services</option>
+                <option value="Transportation" {% if post.category == "Transportation" %}selected{% endif %}>Transportation</option>
+            </select>
+        </div>
+
+        <!-- Subcategory -->
+        <div class="form-group">
+            <label class="form-label" for="subcategory" style="font-size: 1em;">Subcategory</label>
+            <select name="subcategory" id="subcategory">
+                <option value="" disabled>Select a subcategory</option>
+                <!-- Subcategories will be populated by JavaScript -->
+            </select>
+        </div>
+
+        <!-- Images -->
+        <div class="form-group">
+            <label class="form-label" for="images" style="font-size: 1em;">Images</label>
+            <div id="dropArea" class="drop-area">
+                <p>Drag and drop images here, or click to select multiple</p>
+                <input type="file" name="images" accept="image/*" id="fileInput" style="display: none;" multiple>
+                <div id="preview" class="image-preview">
+                    {% for image_url in post.image_urls %}
+                    <div class="preview-container" data-existing-image-url="{{ image_url }}">
+                        <img src="{{ image_url }}" alt="Post image" class="preview-image">
+                        <div class="remove-image" onclick="removeExistingImage('{{ image_url }}', this)">×</div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Hidden input to store images to remove -->
+        <input type="hidden" name="images_to_remove" id="images_to_remove">
+
+        <div class="button-container">
+            <button type="submit" class="btn">Update Post</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // File Upload Logic
+    const dropArea = document.getElementById('dropArea');
+    const fileInput = document.getElementById('fileInput');
+    const preview = document.getElementById('preview');
+    let files = new DataTransfer();
+    let imagesToRemove = [];
+
+    dropArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropArea.classList.add('dragging');
+    });
+
+    dropArea.addEventListener('dragleave', () => {
+        dropArea.classList.remove('dragging');
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('dragging');
+        handleFiles(e.dataTransfer.files);
+    });
+
+    dropArea.addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', () => {
+        handleFiles(fileInput.files);
+    });
+
+    function handleFiles(newFiles) {
+        for (const file of newFiles) {
+            if (file.type.startsWith('image/')) {
+                if (file.size > 5 * 1024 * 1024) {
+                    alert(`File ${file.name} is too large. Maximum size is 5MB.`);
+                    continue;
+                }
+                files.items.add(file);
+                displayPreview(file);
+            }
+        }
+        fileInput.files = files.files;
+    }
+
+    function displayPreview(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const container = document.createElement('div');
+            container.className = 'preview-container';
+
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.className = 'preview-image';
+
+            const removeBtn = document.createElement('div');
+            removeBtn.className = 'remove-image';
+            removeBtn.innerHTML = '×';
+            removeBtn.onclick = (event) => {
+                event.stopPropagation();
+                container.remove();
+                removeFile(file);
+            };
+
+            container.appendChild(img);
+            container.appendChild(removeBtn);
+            preview.appendChild(container);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removeFile(file) {
+        const newFiles = new DataTransfer();
+        for (const f of files.files) {
+            if (f !== file) {
+                newFiles.items.add(f);
+            }
+        }
+        files = newFiles;
+        fileInput.files = files.files;
+    }
+
+    // Function to remove existing images
+    function removeExistingImage(imageUrl, element) {
+        imagesToRemove.push(imageUrl);
+        document.getElementById('images_to_remove').value = JSON.stringify(imagesToRemove);
+        element.parentElement.remove();
+    }
+
+    // Function to update subcategories based on selected category
+    const subcategories = {
+        'Appliances': ['Kitchen Appliances', 'Air Conditioning', 'Laundry Machines', 'Refrigeration', 'Vacuum Cleaners', 'Heaters', 'Others'],
+        'Electronics': ['Laptops', 'Smartphones', 'Tablets', 'Audio Systems', 'Gaming Consoles', 'Others'],
+        'Entertainment': ['Movies and DVDs', 'Video Games', 'Books', 'Board Games', 'Musical Instruments', 'Others'],
+        'Furniture': ['Beds and Mattresses', 'Desks', 'Chairs', 'Sofas', 'Tables', 'Others'],
+        'Hobbies': ['Sports Equipment', 'Art Supplies', 'Photography Gear', 'Outdoor Recreation', 'Collectibles', 'Others'],
+        'Housing': ['Roommates', 'Sublets', 'Off-Campus Housing'],
+        'School Items': ['Textbooks', 'Stationery', 'Lab Equipment', 'Notebooks', 'Others'],
+        'Services': ['Tutoring', 'Freelance Work', 'Photography', 'Personal Training', 'Others'],
+        'Transportation': ['Bicycles', 'Cars', 'Scooters', 'Carpooling', 'Others']
+    };
+
+    function updateSubcategories() {
+        const category = document.getElementById('category').value;
+        const subcategorySelect = document.getElementById('subcategory');
+
+        subcategorySelect.innerHTML = '<option value="" disabled>Select a subcategory</option>';
+
+        if (category in subcategories) {
+            subcategories[category].forEach(sub => {
+                const option = document.createElement('option');
+                option.value = sub;
+                option.textContent = sub;
+                if (sub === "{{ post.subcategory }}") {
+                    option.selected = true;
+                }
+                subcategorySelect.appendChild(option);
+            });
+        }
+    }
+
+    // Set initial category and subcategory on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('category').value = "{{ post.category }}";
+        updateSubcategories();
+    });
+</script>
+{% endblock %}

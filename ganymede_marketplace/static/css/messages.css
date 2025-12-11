@@ -1,0 +1,265 @@
+
+
+#floating-message-button {
+    position: fixed;
+    bottom: 20px;  /* Adjust the distance from the bottom */
+    right: 20px;   /* Adjust the distance from the right */
+    z-index: 9999; /* Ensure it stays on top of other elements */
+    background-color: #6D0705;  /* Adjust button background color */
+    color: white;  /* Button text color */
+    font-size: 24px;  /* Adjust the font size */
+    border-radius: 50%;  /* Make the button round */
+    padding: 15px;  /* Adjust the button size */
+    cursor: pointer;  /* Change the cursor to indicate it's clickable */
+}
+
+/* Scoped styles under #messaging-container */
+#messaging-container #message-popup {
+    display: none;
+    position: fixed;
+    bottom: 5%;
+    right: 5%;
+    width: 600px;
+    height: 500px;
+    background: #fff;
+    box-shadow: 0px 0px 10px 10px rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+    z-index: 1000;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column; /* Ensure header, body, footer stack vertically */
+  }
+
+  #messaging-container .popup-header {
+    background: #6D0705;
+    color: white;
+    padding: 0px 10px;
+    line-height: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0; /* Ensure the header doesn't resize */
+    border-bottom: 4px solid #4b4b4b; /* Add a border to separate from below */
+}
+
+  #messaging-container .popup-body {
+    display: flex; /* Arrange children side-by-side */
+    flex-grow: 1; /* Allow the body to grow and fill the available space */
+    height: 100%; /* Full height of the popup */
+    overflow: hidden; /* Prevent overflow of content */
+  }
+
+  /* Style for the conversation list */
+  #messaging-container .conversation-list {
+    width: 175px; /* Fixed width for conversation list */
+    min-width: 140px;
+    max-width: 140px;
+    overflow-y: auto;
+    height: 100%; /* Full height of the popup */
+    border-right: 1px solid #ddd;
+  }
+
+/* Message container */
+  #messaging-container .messages-container {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start; /* Align messages to the top */
+    padding: 10px;
+    overflow-y: auto; /* Enable scrolling */
+    flex-grow: 1; /* Allow the container to take up remaining space */
+    height: 100%; /* Take full remaining space */
+  }
+  
+  /* Individual message */
+  #messaging-container .message {
+    display: flex;
+    margin-bottom: 15px;
+  }
+  
+  #messaging-container .message.current-user {
+    justify-content: flex-end; /* Align current user's messages to the right */
+  }
+  
+  #messaging-container .message.other-user {
+    justify-content: flex-start; /* Align other user's messages to the left */
+  }
+  
+  /* Message bubble */
+  #messaging-container .message-bubble {
+    max-width: 60%; /* Adjust width of bubbles */
+    padding: 10px;
+    border-radius: 15px;
+    font-size: 14px;
+    line-height: 1.5;
+    background-color: #f1f0f0;
+    word-wrap: break-word;
+    box-sizing: border-box;
+  }
+  
+  /* Style for the current user's messages */
+  #messaging-container .message.current-user .message-bubble {
+    background-color: #6D0705; /* Blue background for the current user */
+    color: white;
+  }
+  
+  /* Style for the other user's messages */
+  #messaging-container .message.other-user .message-bubble {
+    background-color: #e0e0e0; /* Gray background for the other user */
+  }
+  
+  /* Optional: Add hover effect for better UX */
+  #messaging-container .message-bubble:hover {
+    opacity: 0.8;
+  }
+  
+  /* Timestamp styling */
+  #messaging-container .message-timestamp {
+    font-size: 10px; /* Smaller font size for the timestamp */
+    color: #888;
+    margin-top: 5px;
+    margin-left: 10px; /* Space between the bubble and timestamp */
+    align-self: flex-end; /* Align timestamp to the right for current user */
+    white-space: nowrap; /* Prevent line breaks */
+  }
+
+  #messaging-container .message.current-user .message-timestamp {
+  text-align: right; /* Align timestamp to the right for current user's messages */
+}
+  
+  #messaging-container .conversation-item {
+    padding: 10px;
+    cursor: pointer;
+    border-bottom: 2px solid #6D0705;
+    text-align: left; /* Align text to the left */
+    color: black;
+    font-size: 12pt;
+    position: relative; /* Make the conversation item the positioning context for the badge */
+    padding-right: 30px; /* Ensure space for the badge */
+  }
+  
+  #messaging-container .conversation-item:hover {
+    background-color: #f9f9f9;
+  }
+  
+  #messaging-container .conversation-item.active {
+    background-color: #6D0705;
+    color: white;
+    font-weight:normal;
+  }
+
+  #messaging-container .popup-footer {
+    background: rgb(237, 237, 237);
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0; /* Prevent footer from shrinking */
+    height: 45px; /* Fixed height for the footer */
+  }
+
+  #messaging-container #message-input {
+    flex-grow: 1; /* Allow input field to take available space */
+    height: 40px; /* Fixed height for the input box */
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 15px;
+    background-color: white;
+    box-sizing: border-box; /* Ensure padding and borders are included in the height */
+    resize: none;
+    overflow: hidden; /* Prevent any unwanted overflow */
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+  }
+  
+  #messaging-container .messaging-btn {
+    position: fixed;
+    bottom: 5%;
+    right: 5%;
+    background: #6D0705;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    z-index: 999;
+    cursor: pointer;
+  }
+  
+  #messaging-container .messaging-btn-primary {
+    background-color: #6D0705;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0px 10px;
+    margin-left: 15px;
+    width: 70px;
+    height: 55px;
+    cursor: pointer;
+  }
+  
+  #messaging-container .messaging-close-btn {
+    background: none;
+    color: white;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+    font-weight: 700;
+    position: relative;
+    right: 2%;
+    top: 5%;
+  }
+  
+  /* Other scoped styles for the messaging feature */
+  #messaging-container .conversation-list {
+    width: 175px;
+    overflow-y: auto;
+    height: 365px;
+    background-color:#e2e2e2;
+  }
+
+  #messaging-container p {
+    font-size: 16px;
+  }
+
+  #messaging-container #unread-count-bubble {
+    position: absolute;
+    top: 0px;
+    right: 1px;
+    background: red;
+    color: white;
+    font-size: 12px;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+  /* Position the badge in the corner of the conversation item */
+  #messaging-container .unread-badge {
+    position: absolute;
+    top: 5px;
+    right: 5px; /* Adjusted margin so the badge doesn't overlap with the text */
+    background-color: #6D0705;
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 1; /* Ensure the badge stays above the text */
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+
+  #messaging-container .unread-badge.hidden {
+    opacity: 0;
+    transform: scale(0);
+  }

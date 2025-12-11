@@ -1,0 +1,301 @@
+{% extends "Layout/layout.html" %}
+
+{% block content %}
+<div class="form-container">
+    <h2>Create a Post</h2>
+
+    {% if error_message %}
+    <div class="error-banner">
+        {{ error_message }}
+    </div>
+    {% endif %}
+    
+    {% if success %}
+    <div class="success-message">Post created successfully!</div>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('posts.create_post') }}" enctype="multipart/form-data" id="uploadForm">
+        {{ form.hidden_tag() }}
+
+        <div class="form-group">
+            <label class="form-label" for="title">{{ form.title.label }}</label>
+            {{ form.title(size=16, placeholder="Enter post title") }}
+            {% for error in form.title.errors %}
+            <div class="flash-message">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="description">{{ form.description.label }}</label>
+            {{ form.description(rows=4, placeholder="Enter post description") }}
+            {% for error in form.description.errors %}
+            <div class="flash-message">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="price">{{ form.price.label }}</label>
+            {{ form.price(size=16, placeholder="Enter price") }}
+            {% for error in form.price.errors %}
+            <div class="flash-message">{{ error }}</div>
+            {% endfor %}
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="category">Category</label>
+            <select name="category" id="category" onchange="updateSubcategories()">
+                <option value="" disabled selected>Select a category</option>
+                <option value="Appliances">Appliances</option>
+                <option value="Electronics">Electronics</option>
+                <option value="Entertainment">Entertainment</option>
+                <option value="Furniture">Furniture</option>
+                <option value="Hobbies">Hobbies</option>
+                <option value="Housing">Housing</option>
+                <option value="School Items">School Items</option>
+                <option value="Services">Services</option>
+                <option value="Transportation">Transportation</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="subcategory">Subcategory</label>
+            <select name="subcategory" id="subcategory">
+                <option value="" disabled selected>Must select a category</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label class="form-label" for="images">Images</label>
+            <div id="dropArea" class="drop-area">
+                <p>Drag and drop images here, or click to select multiple</p>
+                <input type="file" name="images" accept="image/*" id="fileInput" style="display: none;" multiple>
+                <div id="preview" class="image-preview"></div>
+            </div>
+        </div>
+
+        <div class="button-container">
+            <button type="submit" class="btn">Create Post</button>
+        </div>
+    </form>
+</div>
+
+<!-- Add modal for cropping -->
+<div id="cropperModal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="cropper-container">
+            <img id="cropperImage" src="" alt="Image to crop">
+        </div>
+        <button id="cropButton" class="btn">Crop Image</button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<!-- Add Cropper.js CSS and JS -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.5.13/cropper.min.js"></script>
+
+<script>
+    // File Upload Logic
+    const dropArea = document.getElementById('dropArea');
+    const fileInput = document.getElementById('fileInput');
+    const preview = document.getElementById('preview');
+    const modal = document.getElementById('cropperModal');
+    const cropperImage = document.getElementById('cropperImage');
+    const cropButton = document.getElementById('cropButton');
+    const closeModal = document.querySelector('.close-modal');
+    let files = new DataTransfer();
+    let cropper = null;
+    let currentFile = null;
+    let currentPreviewContainer = null;
+
+    dropArea.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropArea.classList.add('dragging');
+    });
+
+    dropArea.addEventListener('dragleave', () => {
+        dropArea.classList.remove('dragging');
+    });
+
+    dropArea.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropArea.classList.remove('dragging');
+        handleFiles(e.dataTransfer.files);
+    });
+
+    dropArea.addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    fileInput.addEventListener('change', () => {
+        handleFiles(fileInput.files);
+    });
+
+    function handleFiles(newFiles) {
+        for (const file of newFiles) {
+            if (file.type.startsWith('image/')) {
+                if (file.size > 10 * 1024 * 1024) {
+                    alert(`File ${file.name} is too large. Maximum size is 5MB.`);
+                    continue;
+                }
+                files.items.add(file);
+                displayPreview(file);
+            }
+        }
+        fileInput.files = files.files;
+    }
+
+    function displayPreview(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const container = document.createElement('div');
+            container.className = 'preview-container';
+
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.className = 'preview-image';
+
+            const removeBtn = document.createElement('div');
+            removeBtn.className = 'remove-image';
+            removeBtn.innerHTML = '×';
+            removeBtn.onclick = (event) => {
+                event.stopPropagation();
+                container.remove();
+                removeFile(file);
+            };
+
+            const cropBtn = document.createElement('div');
+            cropBtn.className = 'crop-image';
+            cropBtn.innerHTML = '✂️';
+            cropBtn.onclick = (event) => {
+                event.stopPropagation();
+                openCropper(file, container);
+            };
+
+            container.appendChild(img);
+            container.appendChild(removeBtn);
+            container.appendChild(cropBtn);
+            preview.appendChild(container);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function openCropper(file, container) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            cropperImage.src = e.target.result;
+            modal.style.display = 'block';
+            currentFile = file;
+            currentPreviewContainer = container;
+
+            if (cropper) {
+                cropper.destroy();
+            }
+
+            cropper = new Cropper(cropperImage, {
+                aspectRatio: NaN,
+                viewMode: 1,
+                dragMode: 'move',
+                responsive: true,
+                restore: false
+            });
+        };
+        reader.readAsDataURL(file);
+    }
+
+    cropButton.addEventListener('click', () => {
+        if (!cropper) return;
+
+        cropper.getCroppedCanvas().toBlob((blob) => {
+            const croppedFile = new File([blob], currentFile.name, {
+                type: currentFile.type,
+                lastModified: new Date().getTime()
+            });
+
+            removeFile(currentFile);
+            files.items.add(croppedFile);
+            fileInput.files = files.files;
+
+            const img = currentPreviewContainer.querySelector('.preview-image');
+            img.src = cropper.getCroppedCanvas().toDataURL();
+
+            modal.style.display = 'none';
+            cropper.destroy();
+            cropper = null;
+        });
+    });
+
+    closeModal.addEventListener('click', () => {
+        modal.style.display = 'none';
+        if (cropper) {
+            cropper.destroy();
+            cropper = null;
+        }
+    });
+
+    function removeFile(file) {
+        const newFiles = new DataTransfer();
+        for (const f of files.files) {
+            if (f !== file) {
+                newFiles.items.add(f);
+            }
+        }
+        files = newFiles;
+        fileInput.files = files.files;
+    }
+
+    // Form validation
+    document.getElementById('uploadForm').addEventListener('submit', (e) => {
+        const title = document.querySelector('input[name="title"]').value;
+        const description = document.querySelector('textarea[name="description"]').value;
+        const price = document.querySelector('input[name="price"]').value;
+        const category = document.getElementById('category').value;
+        const subcategory = document.getElementById('subcategory').value;
+
+        if (!title || !description || !price || !category || !subcategory) {
+            e.preventDefault();
+            alert('Please fill in all required fields (including category and subcategory).');
+            return;
+        }
+
+        if (files.files.length === 0) {
+            e.preventDefault();
+            alert('Please select at least one image for your post.');
+            return;
+        }
+    });
+
+    // Function to update subcategories based on selected category
+    function updateSubcategories() {
+        const category = document.getElementById('category').value;
+        const subcategorySelect = document.getElementById('subcategory');
+
+        subcategorySelect.innerHTML = '<option value="" disabled selected>Select a subcategory</option>';
+
+        const subcategories = {
+            'Appliances': ['Kitchen Appliances', 'Air Conditioning', 'Laundry Machines', 'Refrigeration', 'Vacuum Cleaners', 'Heaters', 'Others'],
+            'Electronics': ['Laptops', 'Smartphones', 'Tablets', 'Audio Systems', 'Gaming Consoles', 'Others'],
+            'Entertainment': ['Movies and DVDs', 'Video Games', 'Books', 'Board Games', 'Musical Instruments', 'Others'],
+            'Furniture': ['Beds and Mattresses', 'Desks', 'Chairs', 'Sofas', 'Tables', 'Others'],
+            'Hobbies': ['Sports Equipment', 'Art Supplies', 'Photography Gear', 'Outdoor Recreation', 'Collectibles', 'Others'],
+            'Housing': ['Roommates', 'Sublets', 'Off-Campus Housing'],
+            'School Items': ['Textbooks', 'Stationery', 'Lab Equipment', 'Notebooks', 'Others'],
+            'Services': ['Tutoring', 'Freelance Work', 'Photography', 'Personal Training', 'Others'],
+            'Transportation': ['Bicycles', 'Cars', 'Scooters', 'Carpooling', 'Others']
+        };
+
+        if (category in subcategories) {
+            subcategories[category].forEach(sub => {
+                const option = document.createElement('option');
+                option.value = sub;
+                option.textContent = sub;
+                subcategorySelect.appendChild(option);
+            });
+        }
+    }
+
+    document.getElementById('category').addEventListener('change', updateSubcategories);
+</script>
+{% endblock %}

@@ -1,0 +1,96 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 1.5em;
+    color: #6d0705;
+    background-color: #f9f9f9; /* Light background for contrast */
+}
+
+.form-container {
+    max-width: 500px; /* Adjust the width */
+    margin: 50px auto; /* Center the form horizontally and vertically */
+    padding: 20px; /* Add padding inside the box */
+    border: 2px solid #6d0705; /* Add a border around the box */
+    border-radius: 8px; /* Slightly round the corners */
+    background-color: #ffffff; /* White background */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Add shadow for depth */
+    text-align: left; /* Align text to the left */
+}
+
+h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center; /* Center the heading */
+    color: #6d0705;
+}
+
+.support-header {
+    font-size: 1em;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+}
+
+form label {
+    font-size: 1em;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 5px;
+}
+
+form input,
+form textarea {
+    width: 100%; /* Full width of the container */
+    background-color: #fafafa;
+    border-radius: 3px;
+    border: 1px solid #cccccc;
+    padding: 10px;
+    font-size: 1.1em;
+    margin-bottom: 15px;
+    box-sizing: border-box; /* Include padding in width calculation */
+}
+
+form textarea {
+    resize: none; /* Disable resizing */
+    height: 100px; /* Default height */
+}
+
+.button-container {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.btn {
+    width: 100%; /* Full width of the container */
+    padding: 12px;
+    font-size: 16px;
+    background-color: #6d0705;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn:hover {
+    background-color: #AC9155;
+}
+
+.flash-message {
+    background-color: #FBB0B0;
+    padding: 10px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    text-align: center;
+}
+
+.success-message {
+    background-color: #d4edda;
+    color: #155724;
+    padding: 15px;
+    margin-bottom: 20px;
+    border: 1px solid #c3e6cb;
+    border-radius: 4px;
+    text-align: center;
+}

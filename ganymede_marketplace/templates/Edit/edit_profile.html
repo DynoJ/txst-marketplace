@@ -1,0 +1,255 @@
+{% extends "Layout/layout.html" %}
+
+{% block content %}
+<div class="profile-edit-outer-container">
+    <div class="profile-edit-inner-card">
+        <h1 class="profile-edit-page-title">Edit Profile</h1>
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="profile-edit-alert profile-edit-alert-{{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+        
+        <form method="POST" enctype="multipart/form-data" class="profile-edit-form">
+            <!-- Profile Picture Upload -->
+            <div class="profile-edit-form-group">
+                <label class="profile-edit-form-label">Profile Picture</label>
+                <div id="dropArea" class="profile-edit-drop-area">
+                    <input type="file" id="fileInput" name="files[]" accept="image/*" class="profile-edit-file-input">
+                    <div class="profile-edit-drop-message">Drop image here or click to upload</div>
+                    <div id="preview" class="profile-edit-preview-area"></div>
+                </div>
+            </div>
+
+            <div class="profile-edit-form-group">
+                <label for="username" class="profile-edit-form-label">Username</label>
+                <input type="text" id="username" name="username" value="{{ username }}" 
+                       class="profile-edit-form-input" placeholder="Type username here">
+            </div>
+
+            <div class="profile-edit-form-group">
+                <label for="major" class="profile-edit-form-label">Major</label>
+                <input type="text" id="major" name="major" value="{{ major }}" 
+                       class="profile-edit-form-input" placeholder="Type major here">
+            </div>
+
+            <div class="profile-edit-form-group">
+                <label for="academic_year" class="profile-edit-form-label">Academic Year</label>
+                <select name="academic_year" id="academic_year" class="profile-edit-form-select">
+                    <option value="">Select your year</option>
+                    <option value="Freshman" {% if academic_year == "Freshman" %}selected{% endif %}>Freshman</option>
+                    <option value="Sophomore" {% if academic_year == "Sophomore" %}selected{% endif %}>Sophomore</option>
+                    <option value="Junior" {% if academic_year == "Junior" %}selected{% endif %}>Junior</option>
+                    <option value="Senior" {% if academic_year == "Senior" %}selected{% endif %}>Senior</option>
+                </select>
+            </div>
+
+            <div class="profile-edit-form-group">
+                <label for="interests" class="profile-edit-form-label">Interests</label>
+                <input type="text" id="interests" name="interests" value="{{ interests }}" 
+                       class="profile-edit-form-input" placeholder="Type interests here">
+            </div>
+
+            <div class="profile-edit-form-group">
+                <label for="facebook" class="profile-edit-form-label">Facebook Profile</label>
+                <input type="url" id="facebook" name="facebook" value="{{ facebook_link }}" 
+                       class="profile-edit-form-input" placeholder="Copy Facebook link here">
+            </div>
+
+            <div class="profile-edit-form-group">
+                <label for="linkedin" class="profile-edit-form-label">LinkedIn Profile</label>
+                <input type="url" id="linkedin" name="linkedin" value="{{ linkedin_link }}" 
+                       class="profile-edit-form-input" placeholder="Copy LinkedIn link here">
+            </div>
+
+            <div class="profile-edit-form-group">
+                <label for="twitter" class="profile-edit-form-label">Twitter Profile</label>
+                <input type="url" id="twitter" name="twitter" value="{{ twitter_link }}" 
+                       class="profile-edit-form-input" placeholder="Copy Twitter link here">
+            </div>
+
+            <div class="profile-edit-form-group">
+                <label for="review_count" class="profile-edit-form-label">Number of Reviews</label>
+                <select name="review_count" id="review_count" class="profile-edit-form-select">
+                    <option value="">Number of Reviews</option>
+                    <option value="0" {% if review_count == 0 %}selected{% endif %}>0</option>
+                    <option value="10" {% if review_count == 10 %}selected{% endif %}>10</option>
+                    <option value="20" {% if review_count == 20 %}selected{% endif %}>20</option>
+                    <option value="30" {% if review_count == 30 %}selected{% endif %}>30</option>
+                    <option value="40" {% if review_count == 40 %}selected{% endif %}>40</option>
+                    <option value="50" {% if review_count == 50 %}selected{% endif %}>50</option>
+                    <option value="100" {% if review_count == 100 %}selected{% endif %}>100</option>
+                </select>
+            </div>
+
+            <div class="profile-edit-button-container">
+                <button type="submit" class="profile-edit-submit-button">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const dropArea = document.getElementById('dropArea');
+    const fileInput = document.getElementById('fileInput');
+    const preview = document.getElementById('preview');
+    let files = new DataTransfer();
+    
+    // Display existing profile picture if available
+    const currentProfilePic = "{{ profile_url }}";
+    const currentBlobPath = "{{ profile_blob_path }}";
+    
+    if (currentProfilePic) {
+        const container = document.createElement('div');
+        container.className = 'profile-edit-preview-container';
+        
+        const img = document.createElement('img');
+        img.src = currentProfilePic;
+        img.className = 'profile-edit-preview-image';
+        
+        const removeBtn = document.createElement('div');
+        removeBtn.className = 'profile-edit-remove-image';
+        removeBtn.innerHTML = '×';
+        removeBtn.onclick = (event) => {
+            event.stopPropagation();
+            if (currentBlobPath === 'profile/defaultprofile.jpeg') {
+                alert('Cannot remove default profile picture');
+                return;
+            }
+            container.remove();
+            files = new DataTransfer();
+            fileInput.files = files.files;
+        };
+        
+        container.appendChild(img);
+        container.appendChild(removeBtn);
+        preview.appendChild(container);
+    }
+    
+    // Prevent default drag behaviors
+    ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+        dropArea.addEventListener(eventName, preventDefaults, false);
+        document.body.addEventListener(eventName, preventDefaults, false);
+    });
+
+    // Highlight drop zone when item is dragged over it
+    ['dragenter', 'dragover'].forEach(eventName => {
+        dropArea.addEventListener(eventName, highlight, false);
+    });
+
+    ['dragleave', 'drop'].forEach(eventName => {
+        dropArea.addEventListener(eventName, unhighlight, false);
+    });
+
+    // Handle dropped files
+    dropArea.addEventListener('drop', handleDrop, false);
+    
+    // Handle click to upload
+    dropArea.addEventListener('click', () => {
+        fileInput.click();
+    });
+
+    // Handle file input change
+    fileInput.addEventListener('change', (e) => {
+        handleFiles(e.target.files);
+    });
+
+    function preventDefaults(e) {
+        e.preventDefault();
+        e.stopPropagation();
+    }
+
+    function highlight(e) {
+        dropArea.classList.add('dragging');
+    }
+
+    function unhighlight(e) {
+        dropArea.classList.remove('dragging');
+    }
+
+    function handleDrop(e) {
+        const dt = e.dataTransfer;
+        handleFiles(dt.files);
+    }
+
+    function handleFiles(newFiles) {
+        preview.innerHTML = '';
+        files = new DataTransfer();
+
+        for (const file of newFiles) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please upload an image file');
+                continue;
+            }
+
+            if (file.size > 10 * 1024 * 1024) {
+                alert(`File ${file.name} is too large. Maximum size is 10MB.`);
+                continue;
+            }
+
+            files.items.add(file);
+            displayPreview(file);
+        }
+        
+        fileInput.files = files.files;
+
+        // Hide the drop message when there's a preview
+        const dropMessage = dropArea.querySelector('.profile-edit-drop-message');
+        if (dropMessage) {
+            dropMessage.style.display = files.files.length > 0 ? 'none' : 'block';
+        }
+    }
+
+    function displayPreview(file) {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+            const container = document.createElement('div');
+            container.className = 'profile-edit-preview-container';
+            
+            const img = document.createElement('img');
+            img.src = e.target.result;
+            img.className = 'profile-edit-preview-image';
+            
+            const removeBtn = document.createElement('div');
+            removeBtn.className = 'profile-edit-remove-image';
+            removeBtn.innerHTML = '×';
+            removeBtn.onclick = (event) => {
+                event.stopPropagation();
+                const currentBlobPath = "{{ profile_blob_path }}";
+                if (currentBlobPath === 'profile/defaultprofile.jpeg') {
+                    alert('Cannot remove default profile picture');
+                    return;
+                }
+                container.remove();
+                removeFile(file);
+            };
+            
+            container.appendChild(img);
+            container.appendChild(removeBtn);
+            preview.appendChild(container);
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function removeFile(file) {
+        const newFiles = new DataTransfer();
+        for (const f of files.files) {
+            if (f !== file) {
+                newFiles.items.add(f);
+            }
+        }
+        files = newFiles;
+        fileInput.files = files.files;
+
+        // Show drop message if no files
+        const dropMessage = dropArea.querySelector('.profile-edit-drop-message');
+        if (dropMessage && files.files.length === 0) {
+            dropMessage.style.display = 'block';
+        }
+    }
+});
+</script>
+{% endblock %}

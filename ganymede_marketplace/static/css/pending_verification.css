@@ -1,0 +1,77 @@
+body {
+    margin: 0;
+    padding: 0;
+    background-image: url("https://firebasestorage.googleapis.com/v0/b/ganymede-marketplace-3b56b.appspot.com/o/pageBackground.jpg?alt=media");
+    background-size: cover;
+    background-repeat: no-repeat;
+    height: 100vh;
+    background-position: center center;
+    font-family: Arial, sans-serif;
+}
+
+.overlay {
+    background-color: rgba(0, 0, 0, 0.6); /* Same overlay as the launch page */
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: #ffffff;
+    text-align: center;
+    padding: 20px;
+}
+
+h1 {
+    font-size: 3em;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+    line-height: 1.5;
+}
+
+.btn {
+    padding: 12px 30px;
+    background-color: #6d0705;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 1.2em;
+    text-decoration: none;
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: #AC9155;
+}
+
+.logout-section {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.logout-link {
+    background-color: #6d0705; /* Match the resend button background */
+    color: white; /* Match the resend button text color */
+    padding: 10px 20px; /* Add padding to make it a button */
+    border: none; /* Remove any default borders */
+    border-radius: 4px; /* Add rounded corners */
+    cursor: pointer; /* Pointer cursor for clickable effect */
+    font-size: 16px; /* Match the font size of the resend button */
+    text-decoration: none; /* Remove underline */
+    display: inline-block; /* Ensure it behaves like a button */
+    transition: background-color 0.3s; /* Smooth transition effect */
+}
+
+.logout-link:hover {
+    background-color: #AC9155; /* Match the hover effect of the resend button */
+}

@@ -1,0 +1,14 @@
+</html>
+{% block stylesheets %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/launch.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="overlay">
+    <h1>Welcome to Texas State Marketplace</h1>
+    <p>Only for TXST students. Please log in or create an account to continue.</p>
+    <div class="button-container">
+        <a href="{{ url_for('users.register') }}" class="btn">Get Started</a>
+    </div>
+</div>
+{% endblock %}

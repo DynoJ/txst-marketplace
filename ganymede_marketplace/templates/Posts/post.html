@@ -1,0 +1,172 @@
+{% extends "Layout/layout.html" %}
+
+{% block content %}
+<div class="container">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/post.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+
+    <div class="post_display">
+        <h1>{{ post.title }}</h1>
+
+        <!-- Carousel for images -->
+        <div class="carousel" id="carousel-{{ post.id }}">
+            <div class="carousel-inner">
+                {% for url in post.image_urls %}
+                <div class="carousel-item {% if loop.first %}active{% endif %}">
+                    <img src="{{ url }}" alt="Post image {{ loop.index }}">
+                </div>
+                {% endfor %}
+            </div>
+
+            {% if post.image_urls|length > 1 %}
+            <button class="carousel-control carousel-prev" onclick="moveCarousel('{{ post.id }}', -1)">❮</button>
+            <button class="carousel-control carousel-next" onclick="moveCarousel('{{ post.id }}', 1)">❯</button>
+            {% endif %}
+        </div>
+
+        <p><strong>Description:</strong> {{ post.description }}</p>
+        <p><strong>Price:</strong> ${{ "{:.2f}".format(post.price) }}</p>
+        <p><strong>Category:</strong> {{ post.category }}</p>
+        <p><strong>Subcategory:</strong> {{ post.subcategory }}</p>
+
+        <!-- Wishlist Button -->
+        <div class="wishlist-container">
+            <button 
+                id="wishlist-btn-{{ post.id }}" 
+                onclick="toggleWishlist('{{ post.id }}')"
+                class="btn-shared">
+                {% if post.is_wishlisted %}
+                    Remove from Wishlist
+                {% else %}
+                    Add to Wishlist
+                {% endif %}
+            </button>
+        </div>
+    </div>
+
+    <div class="profile_display">
+        <h1>Seller Information</h1>
+        <img src="{{ profile_picture }}" alt="Profile Picture" class="seller-profile-img">
+        <div>
+            <a href="{{ url_for('profile.view_profile', user_id=post.user_id) }}" class="btn-shared">View Profile</a>
+        </div>
+        <p>{{ user_data.username }}</p>
+        <p>{{ user_data.email }}</p>
+        <button class="btn-shared" id="start-conversation-btn" 
+            onclick="startConversation('{{ post.id }}', '{{ post.title }}', '{{ post.user_id }}')">
+            Message Seller
+        </button>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function toggleWishlist(postId) {
+        event.preventDefault();
+        
+        fetch(`/post/${postId}/toggle_wishlist`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            credentials: 'same-origin'
+        })
+        .then(response => {
+            if (!response.ok) {
+                throw new Error('Network response was not ok');
+            }
+            return response.json();
+        })
+        .then(data => {
+            const button = document.querySelector(`#wishlist-btn-${postId}`);
+            if (data.message) {
+                button.textContent = data.message === 'Added to wishlist' 
+                    ? 'Remove from Wishlist' 
+                    : 'Add to Wishlist';
+                console.log(data.message);
+            } else if (data.error) {
+                console.error('Error:', data.error);
+                alert(data.error);
+            }
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            alert('Error toggling wishlist. Please try again.');
+        });
+    }
+
+    function moveCarousel(postId, direction) {
+        const carousel = document.querySelector(`#carousel-${postId}`);
+        const items = carousel.querySelectorAll('.carousel-item');
+        let activeIndex = [...items].findIndex(item => item.classList.contains('active'));
+
+        items[activeIndex].classList.remove('active');
+        activeIndex = (activeIndex + direction + items.length) % items.length;
+        items[activeIndex].classList.add('active');
+    }
+
+    let isStartingConversation = false;
+
+    function startConversation(postId, postTitle, sellerId) {
+    if (isStartingConversation) return; // Prevent duplicate calls
+    isStartingConversation = true;
+
+    const buyerId = "{{ session.get('uid') }}"; // Replace with your session logic
+
+    if (!buyerId) {
+        alert("You need to be logged in to start a conversation.");
+        isStartingConversation = false; // Reset state
+        return;
+    }
+
+    fetch('/start_conversation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            post_id: postId,
+            post_title: postTitle,
+            buyer_id: buyerId,
+            seller_id: sellerId
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.conversation_id) {
+            const messagePopup = document.getElementById('message-popup');
+            if (messagePopup.style.display !== 'flex') {
+                document.getElementById('floating-message-button').click();
+            }
+
+            const conversationList = document.getElementById('conversation-list');
+            conversationList.innerHTML = ''; // Clear the list before reloading
+
+            loadConversations().then(() => {
+                setTimeout(() => {
+                    const newConversation = document.querySelector(`[data-conversation-id="${data.conversation_id}"]`);
+                    if (newConversation) {
+                        newConversation.classList.add('active');
+                        selectConversation(data.conversation_id); // Open the conversation
+                    } else {
+                        console.error('New conversation not found in the list');
+                    }
+                }, 500); // Adjust delay if needed
+            });
+
+        } else {
+            alert("Error starting conversation.");
+            isStartingConversation = false; // Reset state
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        isStartingConversation = false; // Reset state
+    });
+}
+
+
+
+
+
+</script>
+{% endblock %}

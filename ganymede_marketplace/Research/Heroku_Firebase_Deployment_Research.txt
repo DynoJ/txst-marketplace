@@ -1,0 +1,145 @@
+Title or Name of Research/Training
+----------------------------------
+Deploying Flask Web App on Heroku with Firebase Integration Without Interfering with Firebase Services
+
+Why You Are Doing It
+--------------------
+To deploy our Flask web application to Heroku in a way that seamlessly integrates with Firebase services (databases, authentication) without disrupting or negatively impacting our existing Firebase configuration and data.
+
+What You Expect to Learn/Do
+---------------------------
+- **Learn**:
+  - How to deploy a Flask application on Heroku that interacts with Firebase services.
+  - Best practices for securely integrating Firebase with a Flask app in a Heroku environment.
+  - Methods to manage environment variables and credentials securely in Heroku.
+
+- **Identify**:
+  - Potential risks of deploying to Heroku and how to mitigate any impact on Firebase.
+  - Specific code modules (`__init__.py`, authentication handlers) that require modification for secure integration.
+  - Steps to ensure that Firebase operations (read/write, authentication) function correctly post-deployment.
+
+What You Expect to Do With It
+-----------------------------
+- **Modify `__init__.py`**:
+  - Update Firebase initialization to load credentials from Heroku environment variables instead of local files.
+  - Implement secure handling of Firebase credentials using `os.environ` to prevent hardcoding sensitive data.
+
+- **Configure Heroku Environment**:
+  - Set up Heroku config vars to store Firebase credentials securely.
+  - Adjust `Procfile` and `runtime.txt` for Heroku deployment.
+
+- **Write Code To**:
+  - Verify Firebase authentication tokens within Flask routes without affecting Firebase's configuration.
+  - Ensure that database operations (Firestore queries) are performed securely and efficiently.
+
+- **Test and Validate**:
+  - Thoroughly test all Firebase-related functionalities after deployment to Heroku.
+  - Monitor for any discrepancies or issues that could indicate interference with Firebase.
+
+What Task(s) in Jira Represent the Work You Will Do That Was/Is Dependent on the Research/Training
+-------------------------------------------------------------------------------------------------
+- **SCRUM-59: Set Up Bitbucket Pipeline for Heroku Deployment**
+  - Create a `bitbucket-pipelines.yml` file to automate deployment to Heroku.
+  - Ensure the pipeline does not interfere with Firebase services.
+
+- **SCRUM-60: Configure Heroku CLI in Pipeline**
+  - Install Heroku CLI in the pipeline and authenticate using secure methods.
+  - Store Heroku API keys and Firebase credentials securely in Bitbucket's environment variables.
+
+- **SCRUM-61: Integrate Heroku Deployment with Main Repository**
+  - Update the main repository to include the new Heroku deployment pipeline.
+  - Ensure the Flask app is correctly configured to work with Firebase in the Heroku environment.
+
+- **SCRUM-62: Monitor Pipeline for Errors and Implement Automated Testing**
+  - Implement automated tests focusing on Firebase interactions to detect any issues early.
+  - Set up notifications for deployment successes or failures.
+
+Additional Details
+------------------
+**Addressing Concerns About Heroku Deployment Affecting Firebase**
+
+- **Understanding Separation**:
+  - Heroku hosts the Flask application, which interacts with Firebase through the Firebase Admin SDK.
+  - Operations performed by the Flask app on Firebase are explicitly defined in your code; deploying to Heroku does not inherently change these operations.
+
+- **Preventing Unintended Interference**:
+  - **Secure Credentials Management**:
+    - Use Heroku Config Vars to store Firebase credentials, preventing exposure of sensitive information.
+    - Avoid hardcoding any credentials or service account keys in your codebase.
+  - **Code Review**:
+    - Review all Firebase interactions in your code to ensure they are intended and safe.
+    - Implement error handling to manage exceptions without causing unintended writes or changes in Firebase.
+
+- **Testing Before Full Deployment**:
+  - **Staging Environment**:
+    - Set up a staging environment in Heroku with a separate Firebase project or limited access service account to test deployments safely.
+  - **Automated Tests**:
+    - Write unit tests for all Firebase interactions to confirm expected behavior.
+    - Use these tests in your Bitbucket pipeline to catch any issues before deployment.
+
+**Key Code Modules Affected**
+
+- **`__init__.py`**:
+  - Firebase initialization and credential loading.
+  - Routes that handle authentication and database operations.
+
+- **Configuration Files**:
+  - **`Procfile`**: Defines how Heroku should run the application.
+  - **`runtime.txt`**: Specifies the Python version for Heroku.
+  - **`requirements.txt`**: Includes all dependencies, ensuring `firebase-admin` is listed.
+
+- **Pipeline Configuration**:
+  - **`bitbucket-pipelines.yml`**: Contains the CI/CD pipeline steps for deploying to Heroku.
+
+**Specific Code Examples**
+
+- **Initializing Firebase in `__init__.py`**:
+
+  ```python
+  import os
+  import json
+  from flask import Flask
+  import firebase_admin
+  from firebase_admin import credentials, firestore
+
+  db = None  # Global variable for Firestore client
+
+  def create_app():
+      app = Flask(__name__)
+
+      # Configuration settings
+      app.config['SECRET_KEY'] = 'your-secret-key'
+
+      # Initialize Firebase
+      cred_json = os.environ.get('FIREBASE_CREDENTIALS')
+      if cred_json:
+          cred_dict = json.loads(cred_json)
+          cred = credentials.Certificate(cred_dict)
+          firebase_admin.initialize_app(cred)
+          global db
+          db = firestore.client()
+      else:
+          raise ValueError("Firebase credentials not found in environment variables.")
+
+      # Import and register blueprints
+      from .routes import main
+      app.register_blueprint(main)
+
+      return app
+
+Testing Plan
+
+Unit Tests:
+
+Test Firebase authentication token verification.
+Test database read/write operations.
+Integration Tests:
+
+Simulate user authentication flows.
+Perform end-to-end testing of critical functionalities.
+Monitoring After Deployment:
+
+Use Heroku logs to monitor the application.
+Set up alerts for any errors related to Firebase operations.
+Conclusion
+By carefully managing credentials, updating your __init__.py file to load Firebase configurations securely, and thoroughly testing before and after deployment, you can deploy your web app to Heroku without interfering with your Firebase setup. This research and the steps outlined will help ensure a smooth transition and maintain the integrity of your Firebase services.

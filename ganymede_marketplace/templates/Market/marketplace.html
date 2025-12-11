@@ -1,0 +1,212 @@
+{% extends "Layout/layout.html" %}
+
+{% block content %}
+<div class="container">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/marketplace.css') }}">
+    <h1 class="marketplace-header">Marketplace</h1>
+    
+
+    <div class="search-bar">
+        <form method="GET" action="{{ url_for('posts.marketplace') }}" class="search-form">
+            <button type="submit" class="search-btn">Search</button>
+            <input type="text" name="search" placeholder="Search posts..." value="{{ request.args.get('search', '') }}">
+            <button type="reset" class="reset-btn" onclick="resetSearch()">Reset Search</button>
+            <input type="hidden" name="category_filter" value="{{ request.args.get('category_filter', '') }}">
+            <input type="hidden" name="subcategory_filter" value="{{ request.args.get('subcategory_filter', '') }}">
+        </form>
+
+        <!-- Filter Buttons below the Search Bar -->
+        <div class="filter-buttons">
+            <button class="filter-btn" onclick="toggleVisibility('sort-content')">Sort by</button>
+            <button class="filter-btn" onclick="toggleVisibility('category-content')">Category</button>
+        </div>
+    </div>
+
+    <!-- Collapsible content for Sort and Category -->
+    <div class="filter-container">
+        <div id="sort-content" class="collapsible-content">
+            <form method="GET" action="{{ url_for('posts.marketplace') }}">
+                <div class="sort-header">Sort by</div>
+                <select name="sort" id="sort">
+                    <option value="" disabled selected>Select sorting option</option>
+                    <option value="price_asc" {% if request.args.get('sort') == 'price_asc' %}selected{% endif %}>Price: Low to High</option>
+                    <option value="price_desc" {% if request.args.get('sort') == 'price_desc' %}selected{% endif %}>Price: High to Low</option>
+                    <option value="date_desc" {% if request.args.get('sort') == 'date_desc' %}selected{% endif %}>Date: Newest First</option>
+                    <option value="date_asc" {% if request.args.get('sort') == 'date_asc' %}selected{% endif %}>Date: Oldest First</option>
+                    <option value="wishlist_only" {% if request.args.get('sort') == 'wishlist_only' %}selected{% endif %}>Wishlist Only</option>
+                </select>
+                <button type="submit">Apply Sort</button>
+                <button type="button" onclick="resetSort()">Reset Sort</button>
+            </form>
+        </div>
+
+        <div id="category-content" class="collapsible-content">
+            <form id="categoryForm" method="GET" action="{{ url_for('posts.marketplace') }}">
+                <div class="category-header">Category</div>
+                <select name="category_filter" id="category" onchange="updateSubcategories()">
+                    <option value="" disabled selected>Search in category</option>
+                    <option value="Appliances" {% if request.args.get('category_filter') == 'Appliances' %}selected{% endif %}>Appliances</option>
+                    <option value="Electronics" {% if request.args.get('category_filter') == 'Electronics' %}selected{% endif %}>Electronics</option>
+                    <option value="Entertainment" {% if request.args.get('category_filter') == 'Entertainment' %}selected{% endif %}>Entertainment</option>
+                    <option value="Furniture" {% if request.args.get('category_filter') == 'Furniture' %}selected{% endif %}>Furniture</option>
+                    <option value="Hobbies" {% if request.args.get('category_filter') == 'Hobbies' %}selected{% endif %}>Hobbies</option>
+                    <option value="Housing" {% if request.args.get('category_filter') == 'Housing' %}selected{% endif %}>Housing</option>
+                    <option value="School Items" {% if request.args.get('category_filter') == 'School Items' %}selected{% endif %}>School Items</option>
+                    <option value="Services" {% if request.args.get('category_filter') == 'Services' %}selected{% endif %}>Services</option>
+                    <option value="Transportation" {% if request.args.get('category_filter') == 'Transportation' %}selected{% endif %}>Transportation</option>
+                </select>
+                <div class="subcategory-header">Subcategory</div>
+                <select name="subcategory_filter" id="subcategory">
+                    <option value="" disabled selected>Must choose a category first</option>
+                </select>
+                <button type="submit">Apply Filter</button>
+                <button type="button" onclick="resetFilters()">Reset Categories</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="grid">
+        {% for post in posts %}
+        <div class="post-card" data-id="{{ post.id }}">
+            {% if post.image_urls and post.image_urls|length > 0 %}
+            <div class="carousel" id="carousel-{{ post.id }}">
+                <div class="carousel-inner">
+                    {% for url in post.image_urls %}
+                    <div class="carousel-item {% if loop.first %}active{% endif %}">
+                        <img src="{{ url }}" alt="Post image {{ loop.index }}">
+                    </div>
+                    {% endfor %}
+                </div>
+                {% if post.image_urls|length > 1 %}
+                <button class="carousel-control carousel-prev" data-id="{{ post.id }}" data-direction="-1">❮</button>
+                <button class="carousel-control carousel-next" data-id="{{ post.id }}" data-direction="1">❯</button>
+                {% endif %}
+            </div>
+            {% endif %}
+            <div class="post-content">
+                <h2 class="post-title">{{ post.title }}</h2>
+                <p class="post-price">${{ "{:.2f}".format(post.price) }}</p>
+                <p class="post-category">{{ post.category }} - {{ post.subcategory }}</p>
+                <p class="post-user">Posted by: {{ post.username or 'Unknown User' }}</p>
+                <p class="post-time">Posted at: {{ post.created_at }}</p>
+            </div>
+        </div>
+        {% else %}
+        <p>No posts found.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function toggleVisibility(id) {
+        const element = document.getElementById(id);
+        element.style.display = element.style.display === 'none' ? 'block' : 'none';
+    }
+    
+    document.addEventListener('DOMContentLoaded', () => {
+        document.getElementById('sort-content').style.display = 'none';
+        document.getElementById('category-content').style.display = 'none';
+    });
+
+    document.querySelectorAll('.post-card').forEach(card => {
+        card.addEventListener('click', function () {
+            const postId = this.getAttribute('data-id');
+            window.location.href = `{{ url_for('posts.view_post', post_id='__post_id__') }}`.replace('__post_id__', postId);
+        });
+    });
+
+    document.querySelectorAll('.carousel-control').forEach(button => {
+        button.addEventListener('click', function (event) {
+            const postId = this.getAttribute('data-id');
+            const direction = parseInt(this.getAttribute('data-direction'));
+            moveCarousel(postId, direction, event);
+        });
+    });
+
+    function moveCarousel(postId, direction, event) {
+        event.stopPropagation();
+        const carousel = document.querySelector(`#carousel-${postId}`);
+        const items = carousel.querySelectorAll('.carousel-item');
+        let activeIndex = [...items].findIndex(item => item.classList.contains('active'));
+        items[activeIndex].classList.remove('active');
+        activeIndex = (activeIndex + direction + items.length) % items.length;
+        items[activeIndex].classList.add('active');
+    }
+
+    function resetCategory() {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('category_filter');
+        window.location.href = url.toString();
+    }
+
+    document.addEventListener("DOMContentLoaded", function() {
+        const urlParams = new URLSearchParams(window.location.search);
+        const selectedCategory = urlParams.get("category_filter");
+        const selectedSubcategory = urlParams.get("subcategory_filter");
+
+        if (selectedCategory) {
+            document.getElementById("category").value = selectedCategory;
+            populateSubcategories(selectedCategory);
+
+            if (selectedSubcategory) {
+                document.getElementById("subcategory").value = selectedSubcategory;
+            }
+        }
+    });
+
+    const subcategories = {
+        'Appliances': ['Kitchen Appliances', 'Air Conditioning', 'Laundry Machines', 'Refrigeration', 'Vacuum Cleaners', 'Heaters', 'Others'],
+        'Electronics': ['Laptops', 'Smartphones', 'Tablets', 'Audio Systems', 'Gaming Consoles', 'Others'],
+        'Entertainment': ['Movies and DVDs', 'Video Games', 'Books', 'Board Games', 'Musical Instruments', 'Others'],
+        'Furniture': ['Beds and Mattresses', 'Desks', 'Chairs', 'Sofas', 'Tables', 'Others'],
+        'Hobbies': ['Sports Equipment', 'Art Supplies', 'Photography Gear', 'Outdoor Recreation', 'Collectibles', 'Others'],
+        'Housing': ['Roommates', 'Sublets', 'Off-Campus Housing'],
+        'School Items': ['Textbooks', 'Stationery', 'Lab Equipment', 'Notebooks', 'Others'],
+        'Services': ['Tutoring', 'Freelance Work', 'Photography', 'Personal Training', 'Others'],
+        'Transportation': ['Bicycles', 'Cars', 'Scooters', 'Carpooling', 'Others']
+    };
+
+    function updateSubcategories() {
+        const categorySelect = document.getElementById("category");
+        const selectedCategory = categorySelect.value;
+        populateSubcategories(selectedCategory);
+    }
+
+    function populateSubcategories(category) {
+        const subcategorySelect = document.getElementById("subcategory");
+        subcategorySelect.innerHTML = '<option value="" disabled selected>Must choose a category</option>';
+
+        if (subcategories[category]) {
+            subcategories[category].forEach(function(subcategory) {
+                const option = document.createElement("option");
+                option.value = subcategory;
+                option.textContent = subcategory;
+                subcategorySelect.appendChild(option);
+            });
+        }
+    }
+
+    function resetFilters() {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('category_filter');
+        url.searchParams.delete('subcategory_filter');
+
+        document.getElementById("category").selectedIndex = 0;
+        document.getElementById("subcategory").innerHTML = '<option value="" disabled selected>Must choose a category</option>';
+        window.location.href = url.toString();
+    }
+
+    function resetSearch() {
+        document.querySelector('input[name="search"]').value = '';
+        document.querySelector('form').submit();
+    }
+
+    function resetSort() {
+        const url = new URL(window.location.href);
+        url.searchParams.delete('sort');
+        window.location.href = url.toString();
+    }
+</script>
+{% endblock %}

@@ -1,0 +1,173 @@
+{% extends "Layout/layout.html" %}
+
+{% block head %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+{% endblock %}
+
+{% block content %}
+<!-- Profile Section -->
+<div class="profile-container">
+    <div class="profile-picture-container">
+        <img src="{{ profile_picture_url }}" alt="Profile Picture" class="profile-picture">
+        <a href="{{ url_for('profile.edit_profile') }}" class="edit-profile-button-container">
+            <div class="edit-profile-button">
+                <i class="edit-icon fa fa-pencil"></i>
+            </div>
+        </a>
+    </div>
+    
+    <div class="profile-info">
+        <h2 class="profile-name">{{ username }}</h2>
+        <div class="profile-attributes">
+            <div class="profile-attribute">
+                <div class="profile-attribute-label">Email:</div>
+                <div class="profile-attribute-value">{{ email }}</div>
+            </div>
+            <div class="profile-attribute">
+                <div class="profile-attribute-label">Major:</div>
+                <div class="profile-attribute-value">{{ major or 'Not specified' }}</div>
+            </div>
+            <div class="profile-attribute">
+                <div class="profile-attribute-label">Academic Year:</div>
+                <div class="profile-attribute-value">{{ academic_year or 'Not specified' }}</div>
+            </div>
+            <div class="profile-attribute">
+                <div class="profile-attribute-label">Interests:</div>
+                <div class="profile-attribute-value">{{ interests or 'Not specified' }}</div>
+            </div>
+        </div>
+    </div>
+  
+    <div class="social-links">
+        {% if facebook_link and facebook_link.startswith('http') %}
+            <a href="{{ facebook_link }}" class="social-icon" target="_blank"><i class="fa fa-facebook"></i></a>
+        {% endif %}
+        {% if linkedin_link and linkedin_link.startswith('http') %}
+            <a href="{{ linkedin_link }}" class="social-icon" target="_blank"><i class="fa fa-linkedin"></i></a>
+        {% endif %}
+        {% if twitter_link and twitter_link.startswith('http') %}
+            <a href="{{ twitter_link }}" class="social-icon" target="_blank"><i class="fa fa-twitter"></i></a>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Posts Section -->
+<div class="module-container">
+    <h1 class="module-title">My Posts</h1>
+    
+    <div class="posts-grid">
+        {% for post_id in post_ids %}
+            {% set post = get_post(post_id) %}
+            {% if post %}
+                <div class="post-card">
+                    {% if post.image_urls and post.image_urls|length > 0 %}
+                        <img src="{{ post.image_urls[0] }}" alt="Post thumbnail" class="post-image">
+                    {% else %}
+                        <div class="no-image">No Image</div>
+                    {% endif %}
+                    
+                    <div class="post-info">
+                        <h3>{{ post.title }}</h3>
+                        <p>${{ "{:.2f}".format(post.price) }}</p>
+                        
+                        <div class="action-buttons">
+                            <a href="{{ url_for('posts.view_post', post_id=post_id) }}" class="btn-view">View</a>
+                            <form method="POST" action="{{ url_for('posts.delete_post', post_id=post_id) }}" 
+                                  onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                <button type="submit" class="btn-delete">Delete</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>
+
+<!-- Reviews Section -->
+<div class="review-container">
+    <h1>Current Rating</h1>
+    <!-- Font Awesome for stars -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <p>
+        {% for i in range(1, 6) %}
+            {% if i <= average_rating %}
+                <span class="fa fa-star checked"></span>
+            {% elif i - average_rating < 1 %}
+                <span class="fa fa-star-half-o checked"></span>
+            {% else %}
+                <span class="fa fa-star outline"></span>
+            {% endif %}
+        {% endfor %}
+    </p>
+
+    <p>{{ average_rating }} based on {{ review_count }} reviews.</p>
+    <hr style="border:3px solid #f1f1f1">
+
+    <!-- Star rating bars -->
+    <div class="row">
+        <div class="side">
+            <div>5 star</div>
+        </div>
+        <div class="middle">
+            <div class="bar-container">
+                <div class="bar-5" style="width: {{ bar_widths[4] }}%;"></div>
+            </div>
+        </div>
+        <div class="side right">
+            <div>{{ star_distribution[4] }}</div>
+        </div>
+
+        <div class="side">
+            <div>4 star</div>
+        </div>
+        <div class="middle">
+            <div class="bar-container">
+                <div class="bar-4" style="width: {{ bar_widths[3] }}%;"></div>
+            </div>
+        </div>
+        <div class="side right">
+            <div>{{ star_distribution[3] }}</div>
+        </div>
+
+        <div class="side">
+            <div>3 star</div>
+        </div>
+        <div class="middle">
+            <div class="bar-container">
+                <div class="bar-3" style="width: {{ bar_widths[2] }}%;"></div>
+            </div>
+        </div>
+        <div class="side right">
+            <div>{{ star_distribution[2] }}</div>
+        </div>
+
+        <div class="side">
+            <div>2 star</div>
+        </div>
+        <div class="middle">
+            <div class="bar-container">
+                <div class="bar-2" style="width: {{ bar_widths[1] }}%;"></div>
+            </div>
+        </div>
+        <div class="side right">
+            <div>{{ star_distribution[1] }}</div>
+        </div>
+
+        <div class="side">
+            <div>1 star</div>
+        </div>
+        <div class="middle">
+            <div class="bar-container">
+                <div class="bar-1" style="width: {{ bar_widths[0] }}%;"></div>
+            </div>
+        </div>
+        <div class="side right">
+            <div>{{ star_distribution[0] }}</div>
+        </div>
+    </div>
+</div>
+{% endblock %}

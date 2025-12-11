@@ -1,0 +1,191 @@
+/* General Container Styles */
+.profile-edit-outer-container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 8px;
+    border: 2px solid #6d0705;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Page Title */
+.profile-edit-page-title {
+    font-size: 2em;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #6d0705; /* Same as "Create Post" title color */
+}
+
+/* Form Group and Label */
+.profile-edit-form-group {
+    margin-bottom: 20px; /* Consistent spacing */
+}
+
+.profile-edit-form-label {
+    font-size: 1em; /* Matches form labels in "Create Post" */
+    color: #6d0705;
+    margin-bottom: 5px;
+    display: block;
+    text-align: left;
+}
+
+/* Input Styles */
+.profile-edit-form-input {
+    max-width: 600px;
+    padding: 0.75rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1.1em;
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+
+.profile-edit-form-input:focus {
+    outline: none;
+    border-color: #6d0705;
+    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+}
+
+/* Select Styles */
+.profile-edit-form-select {
+    width: 100%;
+    padding: 0.75rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 8px;
+    font-size: 1.1em;
+    background-color: #fff;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='%23800000' viewBox='0 0 16 16'%3E%3Cpath d='M8 11l-4-4h8l-4 4z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    cursor: pointer;
+}
+
+.profile-edit-form-select:focus {
+    outline: none;
+    border-color: #6d0705;
+    box-shadow: 0 0 0 3px rgba(128, 0, 0, 0.1);
+}
+
+/* File Upload Area Styles */
+.profile-edit-drop-area {
+    border: 2px dashed #cbd5e0;
+    border-radius: 8px;
+    padding: 2rem;
+    text-align: center;
+    cursor: pointer;
+    margin-top: 0.5rem;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+.profile-edit-drop-area:hover {
+    border-color: #6d0705;
+    background-color: rgba(128, 0, 0, 0.02);
+}
+
+.profile-edit-drop-area.dragging {
+    background-color: rgba(128, 0, 0, 0.05);
+    border-color: #6d0705;
+}
+
+.profile-edit-file-input {
+    display: none;
+}
+
+/* Preview Area Styles */
+.profile-edit-preview-area {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 1rem;
+    width: 100%;
+    justify-content: center;
+}
+
+.profile-edit-preview-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0.5rem;
+}
+
+.profile-edit-preview-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.profile-edit-remove-image {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: #dc2626;
+    color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-weight: bold;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+    transition: all 0.2s ease;
+}
+
+.profile-edit-remove-image:hover {
+    background: #b91c1c;
+    transform: scale(1.1);
+}
+
+
+
+.profile-edit-submit-button {
+    padding: 12px 20px;
+    background-color: #6d0705;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.3s ease;
+}
+
+.profile-edit-submit-button:hover {
+    background-color: #AC9155;
+}
+
+.profile-edit-submit-button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(128, 0, 0, 0.2);
+}
+
+/* Alert Styles */
+.profile-edit-alert {
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+}
+
+.profile-edit-alert-success {
+    background-color: #d1fae5;
+    color: #065f46;
+    border: 1px solid #a7f3d0;
+}
+
+.profile-edit-alert-danger {
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fecaca;
+}

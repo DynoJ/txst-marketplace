@@ -1,0 +1,32 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8d7da;
+    color: #721c24;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    margin: 0;
+}
+h1 {
+    font-size: 3em;
+    margin-bottom: 20px;
+}
+p {
+    font-size: 1.5em;
+}
+.btn-home {
+    margin-top: 30px;
+    padding: 10px 20px;
+    background-color: #f5c6cb;
+    border: none;
+    color: #721c24;
+    font-size: 1em;
+    cursor: pointer;
+    text-decoration: none;
+    border-radius: 5px;
+}
+.btn-home:hover {
+    background-color: #f1b0b7;
+}

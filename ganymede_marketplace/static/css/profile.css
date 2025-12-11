@@ -1,0 +1,311 @@
+/* profile.css */
+
+/* Container Styles */
+.profile-container,
+.module-container,
+.review-container {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 800px;
+    width: 100%;
+    border: 2px solid #6d0705;
+    margin: 30px auto;
+}
+
+.module-container {
+    margin-top: 60px;
+}
+
+.review-container {
+    margin-top: 60px;
+}
+
+/* Profile Section */
+.profile-container {
+    text-align: center;
+    width: 100%;
+}
+.grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 20px;
+  }
+
+.profile-picture-container {
+    position: relative;
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    border: 2px solid #6d0705;
+}
+
+.profile-picture {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.edit-profile-button-container {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    z-index: 2;
+    border: 2px solid #6d0705;
+    border-radius: 50%;
+}
+
+.edit-profile-button {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(109, 7, 5, 0.1);
+    border-radius: 50%;
+}
+
+.edit-profile-button-container:hover .edit-profile-button {
+    background: rgba(109, 7, 5, 0.7);
+}
+
+.edit-icon {
+    width: 30px;
+    height: 30px;
+    color: white;
+    opacity: 0.8;
+}
+
+.profile-name {
+    font-size: 2em;
+    color: #6D0705;
+    margin: 10px 0;
+}
+
+.profile-info {
+    margin: 20px auto;
+}
+
+.profile-attributes {
+    display: flex;
+    justify-content: space-between;
+    margin: 0 auto;
+    color: #6D0705;
+}
+
+.profile-attribute {
+    text-align: center;
+    padding: 0;
+    flex: 1;
+}
+
+.profile-attribute-label {
+    font-weight: bold;
+    margin-bottom: auto;
+    white-space: nowrap;
+    font-size: .7em;
+}
+
+.profile-attribute-value {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.social-icon {
+    font-size: 28px;
+    margin: 0 10px;
+    color: #6D0705;
+    text-decoration: none;
+}
+
+.social-icon:hover {
+    color: #AC9155;
+}
+
+/* Posts Section */
+.module-title {
+    color: #6D0705;
+    text-align: center;
+    margin-bottom: 30px;
+    margin-top: 10px;
+    font-size: 2em;
+}
+
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.post-card {
+    background-color: #fff;
+    border-radius: 8px;
+    border: 2px solid #6d0705;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 15px;
+    text-align: center;
+    transition: transform 0.3s ease;
+    min-height: 350px;
+}
+
+.post-card:hover {
+    transform: translateY(-5px);
+}
+
+.post-image {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-bottom: 1px solid #ddd;
+}
+
+.no-image {
+    width: 100%;
+    height: 150px;
+    background-color: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid #ddd;
+}
+
+.post-info {
+    padding: 15px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-view {
+    flex: 1;
+    padding: 8px;
+    text-align: center;
+    background-color: #6D0705;
+    color: white;
+    text-decoration: none;
+    border-radius: 4px;
+}
+
+.btn-delete {
+    flex: 1;
+    padding: 8px;
+    background-color: #6D0705;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn-view:hover,
+.btn-delete:hover {
+    background-color: #AC9155;
+}
+
+/* Reviews Section */
+.review-container h1 {
+    margin: 15px 0 5px;
+    font-size: 2em;
+    text-align: center;
+    padding-bottom: 15px;
+    color: #6D0705;
+}
+
+.review-container p {
+    color: #6D0705;
+    margin: 5px 0;
+    text-align: center;
+    font-size: 24px;
+    padding-bottom: 12px;
+}
+
+.checked {
+    color: #AC9155;
+}
+
+.fa-star.outline {
+    color: transparent;
+    display: inline-block;
+}
+
+.fa-star.outline:before {
+    content: '\f006';
+    font-family: FontAwesome;
+    color: #AC9155;
+}
+
+.fa {
+    font-size: 25px;
+}
+
+/* Rating Layout */
+.row {
+    margin: 0 -5px;
+}
+
+.side {
+    float: left;
+    width: 15%;
+    margin-top: 10px;
+}
+
+.middle {
+    float: left;
+    width: 70%;
+    margin-top: 10px;
+}
+
+.right {
+    text-align: right;
+}
+
+/* Bar Styles */
+.bar-container {
+    width: 100%;
+    background-color: #f1f1f1;
+    text-align: center;
+    color: white;
+}
+
+/* Individual bars */
+.bar-5 {height: 18px; background-color: #AC9155;}
+.bar-4 {height: 18px; background-color: #C89B59;}
+.bar-3 {height: 18px; background-color: #D4A15E;}
+.bar-2 {height: 18px; background-color: #E0A964;}
+.bar-1 {height: 18px; background-color: #EDB46A;}
+
+/* Clear floats */
+.row:after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+/* Responsive Design */
+@media (max-width: 400px) {
+    .side, .middle {
+        width: 100%;
+    }
+    .right {
+        display: none;
+    }
+}

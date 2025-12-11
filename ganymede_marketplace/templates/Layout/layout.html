@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ganymede Marketplace</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/layout.css') }}">
+    {% block stylesheets %}
+    <!-- Page-specific styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/marketplace.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/support.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/create_post.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/profile.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/post.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/messages.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/edit_profile.css') }}">
+    {% endblock %}
+  </head>
+  <body>
+    <div class="navbar">
+      <div class="navbar-left">
+        <a href="#" class="navbar-icon hamburger-menu">&#9776;</a> <!-- Hamburger icon -->
+
+        <!-- Hamburger Dropdown Menu -->
+        <div class="dropdown-menu">
+          <a href="{{ url_for('profile.profile') }}">Profile</a>
+          <a href="{{ url_for('support.support') }}">Support</a>
+          <a href="{{ url_for('users.logout') }}">Logout</a>
+        </div>
+      </div>      
+
+      <div class="navbar-center">
+        <a href="{{ url_for('posts.marketplace') }}" title="Marketplace" class="navbar-emblem">
+          <img src="https://firebasestorage.googleapis.com/v0/b/ganymede-marketplace-3b56b.appspot.com/o/cat.png?alt=media" alt="TXST Bobcat Logo">
+        </a>
+      </div>
+
+      <div class="navbar-right">
+        <a href="{{ url_for('posts.create_post') }}" title="Create a Post" class="navbar-icon">+</a> <!-- Plus sign icon for Create Post -->
+      </div>
+    </div>
+
+    <div class="container">
+      {% include 'Messages/messages.html' %}
+      {% block content %}
+      {% endblock %}
+    </div> 
+
+    {% block scripts %}
+    {% endblock %}
+
+    </body>
+
+    <script>
+      // Toggle dropdown menu on hamburger click
+      document.querySelector('.hamburger-menu').addEventListener('click', function(e) {
+        e.preventDefault();
+        const dropdownMenu = document.querySelector('.dropdown-menu');
+        dropdownMenu.style.display = dropdownMenu.style.display === 'block' ? 'none' : 'block';
+      });
+
+      // Close the dropdown if clicked outside
+      document.addEventListener('click', function(event) {
+        const dropdownMenu = document.querySelector('.dropdown-menu');
+        const isClickInside = document.querySelector('.navbar-left').contains(event.target);
+        if (!isClickInside) {
+          dropdownMenu.style.display = 'none';
+        }
+      });
+    </script>
+
+</html>

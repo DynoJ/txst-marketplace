@@ -1,0 +1,119 @@
+{% extends "Layout/layout.html" %}
+
+{% block content %}
+<!-- Profile Section -->
+ 
+<div class="profile-container">
+  <div class="profile-picture-container">
+    <img src="{{ profile_picture }}" alt="Profile Picture" class="profile-picture">
+  </div>
+  <h1>{{ username }}</h1>
+  <div class="profile-info">
+    <div class="profile-attributes">
+      <div class="profile-attribute">
+        <div class="profile-attribute-label">Email:</div>
+        <div class="profile-attribute-value">{{ email }}</div>
+      </div>
+      <div class="profile-attribute">
+        <div class="profile-attribute-label">Major:</div>
+        <div class="profile-attribute-value">{{ major or 'Not specified' }}</div>
+      </div>
+      <div class="profile-attribute">
+        <div class="profile-attribute-label">Academic Year:</div>
+        <div class="profile-attribute-value">{{ academic_year or 'Not specified' }}</div>
+      </div>
+      <div class="profile-attribute">
+        <div class="profile-attribute-label">Interests:</div>
+        <div class="profile-attribute-value">{{ interests or 'Not specified' }}</div>
+      </div>
+    </div>
+  </div>
+  <div class="social-links">
+    {% if facebook_link and facebook_link.startswith('http') %}
+      <a href="{{ facebook_link }}" class="social-icon" target="_blank"><i class="fa fa-facebook"></i></a>
+    {% endif %}
+    {% if linkedin_link and linkedin_link.startswith('http') %}
+      <a href="{{ linkedin_link }}" class="social-icon" target="_blank"><i class="fa fa-linkedin"></i></a>
+    {% endif %}
+    {% if twitter_link and twitter_link.startswith('http') %}
+      <a href="{{ twitter_link }}" class="social-icon" target="_blank"><i class="fa fa-twitter"></i></a>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Posts Section -->
+<div class="module-container">
+  <h1 class="module-title">Posts</h1>
+  <div class="posts-grid">
+    {% if post_ids %}
+      {% for post_id in post_ids %}
+        {% set post = get_post(post_id) %}
+        {% if post %}
+          <div class="post-card">
+            {% if post.image_urls and post.image_urls|length > 0 %}
+              <img src="{{ post.image_urls[0] }}" alt="Post thumbnail" class="post-image">
+            {% else %}
+              <div class="no-image">No Image</div>
+            {% endif %}
+            
+            <div class="post-info">
+              <h3>{{ post.title }}</h3>
+              <p>${{ "{:.2f}".format(post.price) }}</p>
+              <div class="action-buttons">
+                <a href="{{ url_for('posts.view_post', post_id=post_id) }}" class="btn-view">View Post</a>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      {% endfor %}
+    {% else %}
+      <p style="text-align: center; grid-column: 1/-1;">No posts yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<!-- Reviews Section -->
+<div class="review-container">
+  <h1>Current Rating</h1>
+  
+  {% if average_rating %}
+    {{ average_rating|round(1) }} based on {{ review_count }} reviews.
+  {% else %}
+      <p>No ratings yet.</p>
+  {% endif %}
+
+  <div class="row">
+      {% for i in range(5, 0, -1) %}
+          <div class="side">
+              <div>{{ i }} star</div>
+          </div>
+
+          <div class="middle">
+              <div class="bar-container">
+                  <div class="bar-{{ i }}" style="width: {{ bar_widths[i-1] }}%;"></div>
+              </div>
+          </div>
+
+          <div class="side right">
+              <div>{{ star_distribution[i-1] }}</div>
+          </div>
+      {% endfor %}
+  </div>
+
+  {% if session.get('uid') != user_id %}
+      <h3>Leave a Review</h3>
+      <div class="rating-select">
+          <form action="{{ url_for('profile.submit_review', user_id=user_id) }}" method="POST">
+              <select name="rating" required>
+                  <option value="5">5 stars</option>
+                  <option value="4">4 stars</option>
+                  <option value="3">3 stars</option>
+                  <option value="2">2 stars</option>
+                  <option value="1">1 star</option>
+              </select>
+              <button type="submit" class="review-submit">Submit</button>
+          </form>
+      </div>
+  {% endif %}
+</div>
+{% endblock %}

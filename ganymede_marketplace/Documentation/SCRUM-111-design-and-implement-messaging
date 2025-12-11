@@ -1,0 +1,16 @@
+### Purpose of the task ###
+
+The purpose of the task was to create a Firestore collection for storing messages and information about who the messages are between, the post it is referring to, and keeping each conversation with unique id's. Specifically, this was for storing the messages and ultimately being able to display them in the UI and be able to append new messages appropriately. This took some time to figure out, as it necessarily involves a subcollection within that overarching collection, which we had not dealt with before. 
+
+Here is a somewhat detailed layout of the current structure in Firestore: 
+
+messages
+    (list of unique conversation ids, created by adding the session uid of both users with the post id)
+        messages (subcollection)
+            (list of Firestore-based id's of each message within that conversation)
+                Each of these fields has three variables, "content", "sender" and "timestamp". Content is simply the content of the message, sender is used to determine which user sent the message for clarity in the UI, and timestamp is used to show a timestamp within the UI. 
+        participants (array field of both users' uids)
+        post_id (post_id pulled from button to start messaging a seller)
+        post_title (same as previous, but title instead)
+
+In hindsight, it looks fairly simple, but the display on Firebase for nested collections gets a little bit confusing. Multiple iterations of this were made until finally settling on the current implementation. So far, it seems to work pretty well, and I have been able to effectively receive and send messages using this structure as well as display it fairly well. 

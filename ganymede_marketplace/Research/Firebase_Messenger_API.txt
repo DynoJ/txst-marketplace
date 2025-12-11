@@ -1,0 +1,63 @@
+# Firebase Cloud Messaging (FCM) Research
+
+### Why you are doing it:
+The primary objective is to enhance user engagement by integrating **Firebase Cloud Messaging (FCM)** for sending targeted, behavior-based messages (like notifications) to users in the web app. Since **Firebase In-App Messaging** is more mobile-focused, **FCM** will be used for the web to handle push notifications, allowing users to receive important updates even when they are not actively using the app.
+
+This research also extends into real-time messaging for in-app chat, where **Firestore** will be used to manage real-time data flow, allowing for message sending and retrieval between users.
+
+### What you expect to learn/do:
+The goal is to understand how **FCM** works for web applications and how to configure it for targeted notifications, such as messages based on user actions (e.g., receiving a new message or system update). You will also focus on integrating real-time messaging using **Firestore** for the chat functionality of the app.
+
+This research will directly influence the notification and messaging modules of the app, guiding the implementation of:
+- **Web push notifications** using FCM.
+- **Real-time chat functionality** using Firestore.
+
+### What do you expect to do with it:
+The expected outcome is the integration of **Firebase Cloud Messaging (FCM)** and **Firestore** for the app's messaging system. This will include:
+- Developing a `MessagingService` to handle push notifications, allowing for targeted notifications (e.g., notifying users of a new message or event).
+- Implementing real-time chat functionality using **Firestore** for real-time message sending, receiving, and displaying.
+
+Additionally, the user interface will need to be updated to dynamically display both in-app messages and notifications based on user behavior.
+
+### Steps to Implement Firebase Cloud Messaging (FCM) for Web Notifications:
+
+1. **Setting Up Firebase Cloud Messaging (FCM) for Web:**
+    - **Firebase SDK**: You'll start by adding the Firebase SDK to your web app, which includes necessary libraries like **Firestore** and **Cloud Messaging**.
+    - **Project Configuration**: Once the SDK is added, you need to configure Firebase by initializing it with your project credentials (API key, project ID, messaging sender ID, etc.).
+
+2. **Requesting Permission and Handling Notifications:**
+    - Since web browsers require explicit permission from users to show notifications, you'll need to request this permission when users first visit the site. Once granted, **FCM** will generate a token unique to the user, which can be used to send notifications to their device.
+    - After permission is granted, notifications will be displayed either while users are active in the app or even when the app is in the background or closed.
+
+3. **Server-Side Message Sending:**
+    - On the server side, you'll use the **Firebase Admin SDK** to send push notifications to users based on their **FCM token**. This allows your server to send targeted notifications, like alerting a user when they receive a new message or an important system update.
+    - The server generates and sends a message payload (including title, body, and other content) which FCM delivers to the user’s browser or device.
+
+### Steps to Implement Firestore Real-Time Messaging:
+
+1. **Implementing Message Sending in Firestore:**
+    - Firestore will be used to create a real-time chat system where messages between users are sent and stored in the database. For each chat room, a new collection will be created to hold messages, which will include the message content, the sender's ID, and a timestamp to maintain message order.
+
+2. **Real-Time Message Updates Using Snapshot Listeners:**
+    - Firestore’s real-time capabilities allow you to retrieve and display messages instantly as they are sent. By using **snapshot listeners**, your app will be able to listen for any new messages or updates in real-time and dynamically update the UI.
+    - This is crucial for chat applications, as it ensures that users see new messages immediately without needing to refresh or reload the page.
+
+### What task(s) in Jira represent the work you will do that was/is dependent on the research/training:
+
+- **CP-46: Research Firebase Messenger API**:
+    - This task focuses on understanding how **Firebase Cloud Messaging (FCM)** works for web applications, especially for sending push notifications based on user behavior.
+    - The research will involve exploring how FCM tokens are generated and managed, how to send targeted notifications, and how to integrate this with the **Ganymede** web app.
+
+- **CP-28: Implement message sending functionality**:
+    - This task will involve implementing the functionality for real-time message sending using **Firestore**.
+    - The goal is to build a messaging system where users can send messages in real-time, and those messages are retrieved and displayed immediately in the chat interface.
+
+- **CP-48: Implement MessagingService class for in-app message handling**:
+    - This involves developing the `MessagingService` class to handle push notifications and real-time chat functionality.
+    - The service will integrate with **FCM** to handle web notifications and with **Firestore** to manage real-time messages.
+
+- **CP-50: Update UI to display in-app messages dynamically**:
+    - The UI will need to be updated to support dynamic notification and message display, so that users are alerted to new notifications (like messages) as they arrive. 
+    - This will require creating new components or modifying existing ones to display push notifications and real-time chat messages within the app.
+
+

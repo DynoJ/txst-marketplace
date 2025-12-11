@@ -1,0 +1,200 @@
+ /*
+ Navbar styling 
+*/
+
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #6d0705;
+    padding: 10px 20px;
+  }
+  /* Hamburger menu */
+  .hamburger-menu {
+    font-size: 50px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  .hamburger-menu:hover {
+    color: #AC9155; /* Gold on hover */
+  }
+  /* Emblem styling */
+  .navbar-emblem {
+    max-width: 30px;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding-right: 65px;
+    transition: transform 0.3s ease, color 0.3s ease; /* Smooth hover effect */
+  }
+  .navbar-emblem:hover {
+    transform: translateY(-5px); /* Move emblem up on hover */
+  }
+  /* Plus sign icon */
+  .navbar-icon {
+    font-size: 50px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    align-items: center;
+  }
+  .navbar-icon:hover {
+    color: #AC9155; /* Gold on hover */
+  }
+  /* Center logo styling */
+  .navbar-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Centers vertically */
+  }
+  /* Emblem styling */
+  .navbar-emblem img {
+    max-width: 80px; /* Smaller width */
+    height: auto;
+    display: block;
+    margin: 0 auto; /* Center image */
+  }
+  /* Dropdown menu styling */
+  .dropdown-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    background-color: #6d0705;
+    padding: 10px;
+    border-radius: 5px;
+    top: 60px; /* Adjust based on your navbar height */
+    left: 10px;
+    width: 150px;
+    z-index: 1;
+  }
+  .dropdown-menu a {
+    display: block;
+    color: white;
+    padding: 8px 0;
+    text-decoration: none;
+  }
+  .dropdown-menu a:hover {
+    color: #AC9155;
+  }
+  
+  
+  
+  /*
+   Marketplace 
+  */
+  
+  /* Filter Buttons */
+  .filter-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+  /* Filter button styling */
+  .filter-btn {
+    font-size: 0.85em;
+    padding: 8px 15px;
+    background-color: #6d0705;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    width: 120px;
+    height: 40px;
+  }
+  /* Hover effect for all buttons */
+  .filter-btn:hover, .search-form button:hover {
+    background-color: #AC9155;
+  }
+  /* Collapsible Content Styling */
+  .collapsible-content {
+    display: none;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #6D0705;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+  }
+  /* Show collapsible content when active */
+  .collapsible-content.active {
+    display: block;
+  }
+  /* Consistent Button and Select Styling inside Collapsible Content */
+  .collapsible-content button,
+  .collapsible-content select {
+    font-family: Arial, sans-serif;
+    font-size: 0.65em;
+    background-color: #6d0705;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    margin-top: 10px;
+    width: 150px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .collapsible-content button:hover {
+    background-color: #AC9155;
+  }
+  .collapsible-content select {
+    width: 100%;
+    color: #6d0705;
+    background-color: #f9f9f9;
+    border: 1px solid #ddd;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .sort-header,
+  .category-header,
+  .subcategory-header {
+    text-align: center;
+    font-size: 1.2em;
+    color: #6d0705;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+  .collapsible-content form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .btn-shared {
+    background-color: #6d0705;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    font-size: 16px;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none; /* Ensure buttons look consistent */
+    transition: background-color 0.3s ease;
+    display: inline-block; /* Inline for buttons, not full-width */
+}
+
+.btn-shared:hover {
+    background-color: #AC9155; /* Gold hover effect */
+}
+
+.review-submit {
+  background-color: #6D0705; /* Change to desired background color */
+  color: #fff; /* White text color */
+  border: none; /* Remove border */
+  margin-top: 20px;
+  padding: 10px 20px; /* Add padding */
+  border-radius: 5px; /* Rounded corners */
+  font-size: 16px; /* Font size */
+  cursor: pointer; /* Pointer cursor on hover */
+  transition: background-color 0.3s ease; /* Smooth transition for hover */
+}
+
+.review-submit:hover {
+  background-color: #AC9155; /* Darker shade on hover */
+}

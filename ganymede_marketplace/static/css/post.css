@@ -1,0 +1,304 @@
+/*
+ Navbar styling
+*/
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #6D0705;
+    padding: 10px 20px;
+  }
+  /* Hamburger menu */
+  .hamburger-menu {
+    font-size: 50px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  .hamburger-menu:hover {
+    color: #AC9155; /* Gold on hover */
+  }
+  /* Emblem styling */
+  .navbar-emblem {
+    max-width: 30px;
+    height: auto;
+    display: block;
+    margin: 0;
+    padding-right: 65px;
+    transition: transform 0.3s ease, color 0.3s ease; /* Smooth hover effect */
+  }
+  .navbar-emblem:hover {
+    transform: translateY(-5px); /* Move emblem up on hover */
+  }
+  /* Plus sign icon */
+  .navbar-icon {
+    font-size: 50px;
+    color: white;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    align-items: center;
+  }
+  .navbar-icon:hover {
+    color: #AC9155; /* Gold on hover */
+  }
+  /* Center logo styling */
+  .navbar-center {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Centers vertically */
+  }
+  /* Emblem styling */
+  .navbar-emblem img {
+    max-width: 80px; /* Smaller width */
+    height: auto;
+    display: block;
+    margin: 0 auto; /* Center image */
+  }
+  /* Dropdown menu styling */
+  .dropdown-menu {
+    display: none; /* Hidden by default */
+    position: absolute;
+    background-color: #6D0705;
+    padding: 10px;
+    border-radius: 5px;
+    top: 60px; /* Adjust based on your navbar height */
+    left: 10px;
+    width: 150px;
+    z-index: 1;
+  }
+  .dropdown-menu a {
+    display: block;
+    color: white;
+    padding: 8px 0;
+    text-decoration: none;
+  }
+  .dropdown-menu a:hover {
+    color: #AC9155;
+  }
+  /*
+   Marketplace
+  */
+  
+/* Base Button Styles for Consistency */
+.btn {
+    font-family: Arial, sans-serif; /* Consistent font family */
+    font-size: 16px; /* Consistent font size */
+    font-weight: bold; /* Consistent font weight */
+    padding: 12px 20px;
+    background-color: #6D0705;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    height: 40px;
+    display: inline-block;
+    text-align: center;
+}
+/* Hover Effect */
+.btn:hover {
+    background-color: #AC9155;
+}
+/* Fix Reset Search Button Specific Styles */
+.reset-btn {
+    background-color: #6D0705; /* Maroon */
+    color: white; /* White text */
+    font-size: 0.85em;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 12px 20px;
+    height: 40px; /* Consistent height */
+    text-align: center;
+}
+.reset-btn:hover {
+    background-color: #AC9155; /* Gold hover effect */
+}
+  /* Filter Buttons */
+  .filter-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+  }
+/* Filter Buttons */
+.filter-btn {
+    font-size: 16px; /* Ensure the same size as other buttons */
+    font-weight: bold; /* Bold text */
+    width: auto; /* Dynamic width */
+    margin: 0; /* Removes unnecessary spacing */
+}
+  /* Hover effect for all buttons */
+  .filter-btn:hover, .search-form button:hover {
+    background-color: #AC9155;
+  }
+  /* Collapsible Content Styling */
+  .collapsible-content {
+    display: none;
+    background-color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: 2px solid #6D0705;
+    margin-top: 10px;
+    font-family: Arial, sans-serif;
+  }
+  /* Show collapsible content when active */
+  .collapsible-content.active {
+    display: block;
+  }
+  /* Consistent Button and Select Styling inside Collapsible Content */
+  .collapsible-content button,
+  .collapsible-content select {
+    font-family: Arial, sans-serif;
+    font-size: 0.65em;
+    background-color: #6D0705;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    margin-top: 10px;
+    width: 150px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+  .collapsible-content button:hover {
+    background-color: #AC9155;
+  }
+  .collapsible-content select {
+    width: 100%;
+    color: #6D0705;
+    background-color: #F9F9F9;
+    border: 1px solid #ddd;
+    padding: 8px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+  }
+  .sort-header,
+  .category-header,
+  .subcategory-header {
+    text-align: center;
+    font-size: 1.2em;
+    color: #6D0705;
+    margin-bottom: 10px;
+    font-weight: bold;
+  }
+  .collapsible-content form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+.container {
+    max-width: 1400px;
+    margin: 50px auto;
+    padding: 20px;
+    display: grid;
+    grid-template-rows: auto;
+    column-gap: 250px;
+    text-align: center;
+}
+/* Post Display Section */
+.post_display {
+    grid-column-start: 1;
+    grid-column-end: 5;
+    grid-row-start: 1;
+    grid-row-end: 5;
+}
+.post_display h1 {
+    text-align: center;
+    color: #6D0705;
+    font-size: 50px;
+}
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    overflow: hidden;
+}
+.carousel-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+.carousel-item {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+.carousel-item.active {
+    opacity: 1;
+}
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.carousel-control {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 10px;
+    cursor: pointer;
+    z-index: 2;
+    border: none;
+    border-radius: 4px;
+}
+.carousel-prev {
+    left: 10px;
+}
+.carousel-next {
+    right: 10px;
+}
+/* Profile Display Section */
+.profile_display {
+    padding: 20px;
+    grid-column-start: 5;
+    grid-column-end: 7;
+    grid-row-start: 1;
+    grid-row-end: 5;
+    text-align: center;
+    background-color: rgba(128, 0, 0, 0.286);
+    color: #fff;
+    border-radius: 10px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+.profile_display h1 {
+    color: #6D0705;
+    font-size: 40px;
+    margin-bottom: 20px;
+}
+.profile_display img.seller-profile-img {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid #6D0705;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+.profile_display .btn {
+    width: 80%;
+    margin: 10px auto;
+    padding: 10px 15px;
+    font-size: 14px;
+    text-align: center;
+    border-radius: 5px;
+    background-color: #6D0705;
+    color: white;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: block;
+}
+.profile_display .btn:hover {
+    background-color: #AC9155;
+}
+.profile_display p {
+    font-size: 18px;
+    margin: 10px 0;
+    color: #fff;
+}
